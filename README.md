@@ -75,5 +75,11 @@ Output goes to the `dist/` directory.
 └── textures/               # Earth and moon textures
 ```
 
+## Usage analytics
+
+The production website records page views through a same-origin Netlify function connected to [Metrics Hub](https://github.com/OkeahDavid/Metrics-hub). Configure the production-only `METRICS_HUB_TRACKING_KEY` secret in Netlify. No key is required locally or included in the browser bundle.
+
+Analytics uses in-memory session IDs, broad device types, referring website origins and optional country-level data provided by Netlify. It respects Do Not Track and Global Privacy Control and does not send IP addresses, full user agents, city or region data, or URL query strings. Run `node --test scripts/test-analytics.mjs` to validate the integration.
+
 ## License
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
